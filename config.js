@@ -7,7 +7,7 @@
  *  - gasUrl        : STEP 4でデプロイした GAS WebアプリURL(末尾が /exec)
  */
 window.LIFF_CONFIG = {
-  liffIdTakeout: 'YOUR_LIFF_ID_TAKEOUT',
-  liffIdDinein:  'YOUR_LIFF_ID_DINEIN',
-  gasUrl:        'https://script.google.com/macros/s/XXXXXXXXXXXXXXXXXXX/exec'
+  liffIdTakeout: '2009952963-n7u1bMPn',
+  liffIdDinein:  '2009952963-njXdA1bX',
+  gasUrl:        'https://script.google.com/macros/s/AKfycbxr46uGrPilz4qmt2MCHLDYg1GvBlF_h1PisJva8aLkQk_5v2468DeYMJNIpnptTf3N/exec'
 };
