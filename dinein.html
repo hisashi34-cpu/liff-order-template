@@ -398,7 +398,21 @@
       liff.login();
       return false;
     }
-    STORE.profile = await liff.getProfile();
+    try {
+      STORE.profile = await liff.getProfile();
+    } catch (e) {
+      // 旧スコープで認可済みのトークンがキャッシュされていると "permission is not in LIFF app scope" になる。
+      // 一度だけ logout → login で再認可をやり直す(無限ループ防止のため sessionStorage で1回限定)。
+      const reauthKey = 'liff_reauth_done';
+      if (!sessionStorage.getItem(reauthKey)) {
+        sessionStorage.setItem(reauthKey, '1');
+        liff.logout();
+        liff.login({ redirectUri: location.href });
+        return false;
+      }
+      throw new Error('プロフィール取得に失敗: ' + e.message);
+    }
+    sessionStorage.removeItem('liff_reauth_done');
     return true;
   }
 
